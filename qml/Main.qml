@@ -110,12 +110,22 @@ ApplicationWindow {
     }
 
     // Fixed proportional panels: avoids the previous nested-layout stretching bug.
-    Item {
-        id: dashboard
+    Flickable {
+        id: dashboardPage
         anchors.fill: parent
-        anchors.margins: 6
+        contentWidth: width
+        contentHeight: dashboard.height
+        clip: true
+        flickableDirection: Flickable.VerticalFlick
 
-        readonly property real gap: 7
+        Item {
+        id: dashboard
+        width: dashboardPage.width - 12
+        height: dashboardPage.height * 2 - 12
+        x: 6
+        y: 6
+
+        readonly property real gap: 14
         readonly property real usable: height - 4 * gap - footer.height
         readonly property real clockH: usable * 0.145
         readonly property real weatherH: usable * 0.115
@@ -172,7 +182,7 @@ ApplicationWindow {
                 x: 14; y: 62; width: parent.width - 28; height: parent.height - 72
                 clip: true; spacing: 2; model: calendarModel
                 delegate: Item {
-                    width: eventList.width; height: 56
+                    width: eventList.width; height: 112
                     property var ev: model.item
                     property var evTime: ev ? ev.detail(EventTime) : null
                     property date start: evTime && evTime.startDateTime ? new Date(evTime.startDateTime) : new Date(0)
@@ -209,11 +219,11 @@ ApplicationWindow {
                     Repeater {
                         model: overdueRows
                         delegate: Rectangle {
-                            width: alarmColumn.width; height: 142; radius: 12
+                            width: alarmColumn.width; height: 284; radius: 12
                             color: "#512c30"; border.color: "#ff665d"; border.width: 2
                             Rectangle { x: 0; y: 0; width: 8; height: parent.height; radius: 4; color: "#ff655b" }
                             Text { x: 20; y: 10; width: parent.width - 36; text: modelData.title; color: "white"; font.pixelSize: (31) * win.textScale; font.bold: true; elide: Text.ElideRight }
-                            Text { x: 20; y: 49; text: "Förfallen " + Qt.formatDateTime(modelData.due, "d MMM kl. HH:mm"); color: "#ffc8c1"; font.pixelSize: (21 }) * win.textScale
+                            Text { x: 20; y: 49; text: "Förfallen " + Qt.formatDateTime(modelData.due, "d MMM kl. HH:mm"); color: "#ffc8c1"; font.pixelSize: 42
                             Rectangle {
                                 x: 20; y: 82; width: parent.width - 40; height: 50; radius: 9
                                 color: "#f1a33a"; border.color: "#ffd18b"; border.width: 1
@@ -231,6 +241,7 @@ ApplicationWindow {
             x: 0; y: reminderCard.y + reminderCard.height + 2; width: dashboard.width; height: 18
             text: "FAIRPHONE DASHBOARD  ·  VERSION 0.3.3"
             color: "#8298a9"; font.pixelSize: (13) * win.textScale; font.bold: true; horizontalAlignment: Text.AlignHCenter; verticalAlignment: Text.AlignVCenter
+        }
         }
     }
 }
