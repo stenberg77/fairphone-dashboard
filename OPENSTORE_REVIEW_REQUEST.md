@@ -25,7 +25,7 @@ cd FairphoneDashboard
 click build --no-validate .
 ```
 
-The project targets `ubuntu-touch-24.04-2.x-qml`. The repository includes the complete source code and is licensed under GPL-3.0.
+The project targets `ubuntu-touch-24.04-2.x-qml`. The QML source is in `qml/Main.qml`. The project declares GPL-3.0-only licensing.
 
 Repository: **https://github.com/stenberg77/fairphone-dashboard**
 
