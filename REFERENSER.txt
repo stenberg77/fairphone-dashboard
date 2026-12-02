@@ -1,0 +1,14 @@
+QtOrganizer OrganizerModel API:
+https://phone.docs.ubuntu.com/en/apps/api-qml-current/QtOrganizer.OrganizerModel
+
+QtOrganizer OrganizerItem API:
+https://phone.docs.ubuntu.com/en/apps/api-qml-current/QtOrganizer.OrganizerItem
+
+UBports AppArmor confinement:
+https://phone.docs.ubuntu.com/en/platform/guides/app-confinement
+
+UBports Click package format:
+https://docs.ubports.com/en/latest/appdev/platform/click.html
+
+Ubuntu Touch Calendar project:
+https://ubports.com/projects/calendar-app-50
