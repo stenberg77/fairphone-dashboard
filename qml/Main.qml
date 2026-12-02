@@ -169,17 +169,17 @@ ApplicationWindow {
             id: calendarCard
             x: 0; y: weatherCard.y + weatherCard.height + dashboard.gap; width: dashboard.width; height: dashboard.calendarH
             radius: 12; color: "#102b40"; border.color: "#244a63"; border.width: 1
-            Text { x: 14; y: 12; text: "KALENDER"; color: "white"; font.pixelSize: (34) * win.textScale; font.bold: true }
-            Text { anchors.right: parent.right; anchors.rightMargin: 14; y: 18; text: "KOMMANDE 8 DAGAR"; color: "#a9c1d3"; font.pixelSize: (16) * win.textScale; font.bold: true }
+            Text { x: 28; y: 24; text: "KALENDER"; color: "white"; font.pixelSize: (34) * win.textScale; font.bold: true }
+            Text { anchors.right: parent.right; anchors.rightMargin: 28; y: 36; text: "KOMMANDE 8 DAGAR"; color: "#a9c1d3"; font.pixelSize: (16) * win.textScale; font.bold: true }
             Text {
-                anchors.left: parent.left; anchors.right: parent.right; anchors.leftMargin: 14; anchors.rightMargin: 14
-                y: 74; visible: calendarModel.itemCount === 0
+                anchors.left: parent.left; anchors.right: parent.right; anchors.leftMargin: 28; anchors.rightMargin: 28
+                y: 148; visible: calendarModel.itemCount === 0
                 text: "Inga kalenderhändelser visas. Kontrollera kalenderåtkomst i Ubuntu Touch."
                 color: "#dceaf4"; font.pixelSize: (23) * win.textScale; wrapMode: Text.WordWrap
             }
             ListView {
                 id: eventList
-                x: 14; y: 62; width: parent.width - 28; height: parent.height - 72
+                x: 28; y: 124; width: parent.width - 56; height: parent.height - 144
                 clip: true; spacing: 2; model: calendarModel
                 delegate: Item {
                     width: eventList.width; height: 112
@@ -187,11 +187,11 @@ ApplicationWindow {
                     property var evTime: ev ? ev.detail(EventTime) : null
                     property date start: evTime && evTime.startDateTime ? new Date(evTime.startDateTime) : new Date(0)
                     Row {
-                        anchors.fill: parent; spacing: 9
-                        Text { width: 98; anchors.verticalCenter: parent.verticalCenter; text: Qt.formatDate(start, "ddd d/M"); color: "#9bcaff"; font.pixelSize: (21) * win.textScale; font.bold: true; elide: Text.ElideRight }
-                        Text { width: 68; anchors.verticalCenter: parent.verticalCenter; text: Qt.formatTime(start, "HH:mm"); color: "white"; font.pixelSize: (24) * win.textScale; font.bold: true }
+                        anchors.fill: parent; spacing: 18
+                        Text { width: 120; anchors.verticalCenter: parent.verticalCenter; text: Qt.formatDate(start, "ddd d/M"); color: "#9bcaff"; font.pixelSize: (21) * win.textScale; font.bold: true; elide: Text.ElideRight }
+                        Text { width: 90; anchors.verticalCenter: parent.verticalCenter; text: Qt.formatTime(start, "HH:mm"); color: "white"; font.pixelSize: (24) * win.textScale; font.bold: true }
                         Rectangle { width: 2; height: parent.height * 0.8; anchors.verticalCenter: parent.verticalCenter; color: "#6c94b0" }
-                        Text { width: parent.width - 190; anchors.verticalCenter: parent.verticalCenter; text: ev ? ev.displayLabel : ""; color: "white"; font.pixelSize: (25) * win.textScale; font.bold: true; elide: Text.ElideRight }
+                        Text { width: parent.width - 245; anchors.verticalCenter: parent.verticalCenter; text: ev ? ev.displayLabel : ""; color: "white"; font.pixelSize: (25) * win.textScale; font.bold: true; elide: Text.ElideRight }
                     }
                 }
             }
@@ -201,31 +201,31 @@ ApplicationWindow {
             id: reminderCard
             x: 0; y: calendarCard.y + calendarCard.height + dashboard.gap; width: dashboard.width; height: dashboard.reminderH
             radius: 12; color: overdueRows.length > 0 ? "#382326" : "#102b40"; border.color: overdueRows.length > 0 ? "#a94b4b" : "#244a63"; border.width: 1
-            Text { x: 14; y: 12; width: parent.width - 80; text: "PASSERADE PÅMINNELSER"; color: overdueRows.length > 0 ? "#ffd0c8" : "white"; font.pixelSize: (31) * win.textScale; font.bold: true; elide: Text.ElideRight }
-            Text { anchors.right: parent.right; anchors.rightMargin: 14; y: 10; text: overdueRows.length; color: "#ffd0c8"; font.pixelSize: (35) * win.textScale; font.bold: true }
+            Text { x: 28; y: 24; width: parent.width - 160; text: "PASSERADE PÅMINNELSER"; color: overdueRows.length > 0 ? "#ffd0c8" : "white"; font.pixelSize: (31) * win.textScale; font.bold: true; elide: Text.ElideRight }
+            Text { anchors.right: parent.right; anchors.rightMargin: 28; y: 20; text: overdueRows.length; color: "#ffd0c8"; font.pixelSize: (35) * win.textScale; font.bold: true }
             Text {
-                x: 14; y: 64; width: parent.width - 28
+                x: 28; y: 128; width: parent.width - 56
                 visible: overdueRows.length === 0
                 text: "Inga okvitterade kalenderpåminnelser."
                 color: "#dceaf4"; font.pixelSize: (24) * win.textScale; wrapMode: Text.WordWrap
             }
             Flickable {
                 id: alarmScroll
-                x: 10; y: 58; width: parent.width - 20; height: parent.height - 68
+                x: 20; y: 116; width: parent.width - 40; height: parent.height - 136
                 clip: true; contentWidth: width; contentHeight: alarmColumn.height
                 Column {
                     id: alarmColumn
-                    width: alarmScroll.width; spacing: 8
+                    width: alarmScroll.width; spacing: 16
                     Repeater {
                         model: overdueRows
                         delegate: Rectangle {
                             width: alarmColumn.width; height: 284; radius: 12
                             color: "#512c30"; border.color: "#ff665d"; border.width: 2
-                            Rectangle { x: 0; y: 0; width: 8; height: parent.height; radius: 4; color: "#ff655b" }
-                            Text { x: 20; y: 10; width: parent.width - 36; text: modelData.title; color: "white"; font.pixelSize: (31) * win.textScale; font.bold: true; elide: Text.ElideRight }
-                            Text { x: 20; y: 49; text: "Förfallen " + Qt.formatDateTime(modelData.due, "d MMM kl. HH:mm"); color: "#ffc8c1"; font.pixelSize: 42
+                            Rectangle { x: 0; y: 0; width: 16; height: parent.height; radius: 4; color: "#ff655b" }
+                            Text { x: 40; y: 20; width: parent.width - 72; text: modelData.title; color: "white"; font.pixelSize: (31) * win.textScale; font.bold: true; elide: Text.ElideRight }
+                            Text { x: 40; y: 98; text: "Förfallen " + Qt.formatDateTime(modelData.due, "d MMM kl. HH:mm"); color: "#ffc8c1"; font.pixelSize: 42
                             Rectangle {
-                                x: 20; y: 82; width: parent.width - 40; height: 50; radius: 9
+                                x: 40; y: 164; width: parent.width - 80; height: 100; radius: 9
                                 color: "#f1a33a"; border.color: "#ffd18b"; border.width: 1
                                 Text { anchors.centerIn: parent; text: "KVITTERA LARM"; color: "#1a1b1c"; font.pixelSize: (23) * win.textScale; font.bold: true }
                                 MouseArea { anchors.fill: parent; onClicked: win.acknowledge(modelData.key) }
@@ -238,7 +238,7 @@ ApplicationWindow {
 
         Text {
             id: footer
-            x: 0; y: reminderCard.y + reminderCard.height + 2; width: dashboard.width; height: 18
+            x: 0; y: reminderCard.y + reminderCard.height + 2; width: dashboard.width; height: 36
             text: "FAIRPHONE DASHBOARD  ·  VERSION 0.3.3"
             color: "#8298a9"; font.pixelSize: (13) * win.textScale; font.bold: true; horizontalAlignment: Text.AlignHCenter; verticalAlignment: Text.AlignVCenter
         }
