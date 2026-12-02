@@ -8,4 +8,104 @@ Bygg lokalt på telefonen:
 Detta skapar ett .click-paket. Flaggan --no-validate hoppar över validering men beviljar INTE reserverade AppArmor-behörigheter.
 
 Kalenderåtkomst:
-`calendar` är en reserverad AppArmor-policygrupp. Den här versionen begär behörigheten i apparmor.json, men det betyder inte att den är godkänd. Manuell granskning via OpenStore krävs. Kalenderfunktionen måste testas efter ett eventuellt godkännande.
+
+Appens QML använder QtOrganizer/EDS för att läsa kalendern. På Ubuntu Touch 24.04 är AppArmor-policygruppen `calendar` reserverad för granskade appar. Att ange gruppen i apparmor.json innebär därför inte automatiskt att appen får kalenderåtkomst.
+
+Lokal, manuell lösning som har testats på Fairphone 5 med Ubuntu Touch 24.04.5
+--------------------------------------------------------------------------------
+
+Följande ändring har fungerat på en Fairphone 5 med profilen
+`se.fairphone.dashboard_dashboard_0.3.2`. Den gav åtkomst till kalenderhändelser
+utan att stänga av AppArmor eller sätta profilen i complain-läge.
+
+VIKTIGT:
+- Detta är en lokal workaround, inte ett officiellt godkännande av kalendergruppen.
+- Kalendergruppen är reserverad för granskade appar. Ändringen utökar appens
+  åtkomst till kalenderrelaterade D-Bus-tjänster och ska därför bara användas
+  om du litar på appens kod.
+- Profilnamnet innehåller appversionen. Vid en annan version kan filnamnet
+  vara annorlunda. Kontrollera alltid den aktiva profilen med
+  `sudo aa-status | grep -i dashboard`.
+- En ominstallation eller uppdatering kan återskapa AppArmor-profilen och
+  skriva över den manuella ändringen. Kontrollera då profilen igen och
+  tillämpa ändringen på nytt vid behov.
+
+1. Kontrollera den aktiva profilen:
+
+  sudo aa-status | grep -i dashboard
+
+2. Säkerhetskopiera profilen (byt versionsnumret om din profil har ett annat):
+
+  sudo cp /var/lib/apparmor/profiles/click_se.fairphone.dashboard_dashboard_0.3.2 \
+  /var/lib/apparmor/profiles/click_se.fairphone.dashboard_dashboard_0.3.2.backup
+
+3. Öppna profilfilen:
+
+  sudo nano /var/lib/apparmor/profiles/click_se.fairphone.dashboard_dashboard_0.3.2
+
+Lägg in följande regler inne i profilens yttersta klammerparenteser, precis
+före profilens sista `}`:
+
+  # LOCAL CALENDAR ACCESS RULES
+  /etc/{,writable/}timezone r,
+
+  dbus (receive, send)
+       bus=session
+       path=/org/gnome/evolution/dataserver/SourceManager{,/**}
+       peer=(label=unconfined),
+  dbus (receive, send)
+       bus=session
+       path=/org/gnome/evolution/dataserver/CalendarFactory
+       peer=(label=unconfined),
+  dbus (receive, send)
+       bus=session
+       path=/org/gnome/evolution/dataserver/Calendar/**
+       peer=(label=unconfined),
+  dbus (receive, send)
+       bus=session
+       path=/org/gnome/evolution/dataserver/CalendarView/**
+       peer=(label=unconfined),
+  dbus (receive, send)
+       bus=session
+       path=/org/gnome/evolution/dataserver/Subprocess{,/**}
+       interface=org.gnome.evolution.dataserver.Calendar
+       peer=(label=unconfined),
+  dbus (receive, send)
+       bus=session
+       path=/org/ayatana/indicator/datetime/AlarmProperties{,**}
+       interface=org.ayatana.indicator.datetime.AlarmProperties
+       peer=(label=unconfined),
+  dbus (receive, send)
+       bus=session
+       path=/org/ayatana/indicator/datetime/AlarmProperties{,**}
+       interface=org.freedesktop.DBus.{Introspectable,Properties}
+       peer=(label=unconfined),
+  # END LOCAL CALENDAR ACCESS RULES
+
+Spara i nano med Ctrl+O, Enter och avsluta med Ctrl+X.
+
+4. Kontrollera syntaxen först. Kör kommandot separat:
+
+  sudo apparmor_parser -Q -T -W /var/lib/apparmor/profiles/click_se.fairphone.dashboard_dashboard_0.3.2
+
+Om kommandot ger ett felmeddelande: ladda INTE om profilen. Rätta felet först.
+
+5. Ladda om profilen (kör detta som ett separat kommando):
+
+  sudo apparmor_parser -r -T /var/lib/apparmor/profiles/click_se.fairphone.dashboard_dashboard_0.3.2
+
+6. Kontrollera att profilen är aktiv:
+
+  sudo aa-status | grep -i dashboard
+
+7. Stäng Dagens översikt helt och starta appen igen. Kontrollera att
+kalenderhändelserna visas.
+
+Återställning om appen inte fungerar:
+
+  sudo cp /var/lib/apparmor/profiles/click_se.fairphone.dashboard_dashboard_0.3.2.backup /var/lib/apparmor/profiles/click_se.fairphone.dashboard_dashboard_0.3.2
+  sudo apparmor_parser -r -T /var/lib/apparmor/profiles/click_se.fairphone.dashboard_dashboard_0.3.2
+
+Den manuella ändringen har verifierats på en Fairphone 5 med profilen
+`se.fairphone.dashboard_dashboard_0.3.2`. Den är inte verifierad på andra
+enheter, Ubuntu Touch-versioner eller appversioner.
