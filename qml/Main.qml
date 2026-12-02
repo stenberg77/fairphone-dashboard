@@ -20,7 +20,7 @@ ApplicationWindow {
     property string acknowledgedJson: "{}"
     property var overdueRows: []
     property real uiScale: Math.max(1.0, width / 420.0)
-    property real textScale: 1.18
+    property real textScale: 2.0
 
     Settings {
         id: settings
