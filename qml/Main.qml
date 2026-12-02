@@ -20,6 +20,7 @@ ApplicationWindow {
     property string acknowledgedJson: "{}"
     property var overdueRows: []
     property real uiScale: Math.max(1.0, width / 420.0)
+    property real textScale: 1.18
 
     Settings {
         id: settings
@@ -129,16 +130,16 @@ ApplicationWindow {
                 id: clockText
                 x: 14; width: parent.width * 0.53; anchors.verticalCenter: parent.verticalCenter
                 text: Qt.formatTime(win.now, "HH:mm")
-                color: "white"; font.pixelSize: Math.min(132, parent.height * 0.73); font.bold: true
+                color: "white"; font.pixelSize: (Math.min(132, parent.height * 0.73)) * win.textScale; font.bold: true
                 minimumPointSize: 1; fontSizeMode: Text.Fit; verticalAlignment: Text.AlignVCenter
             }
             Rectangle { x: parent.width * 0.56; y: parent.height * 0.14; width: 1.5; height: parent.height * 0.72; color: "#7897ad" }
             Column {
                 x: parent.width * 0.59; width: parent.width * 0.39
                 anchors.verticalCenter: parent.verticalCenter; spacing: 1
-                Text { text: Qt.formatDate(win.now, "dddd"); color: "white"; font.pixelSize: 34; font.bold: true; width: parent.width; elide: Text.ElideRight }
-                Text { text: Qt.formatDate(win.now, "d MMMM yyyy"); color: "#e1edf6"; font.pixelSize: 27; width: parent.width; elide: Text.ElideRight }
-                Text { text: "VECKA " + Qt.formatDate(win.now, "ww"); color: "#a9c1d3"; font.pixelSize: 20; font.bold: true }
+                Text { text: Qt.formatDate(win.now, "dddd"); color: "white"; font.pixelSize: (34) * win.textScale; font.bold: true; width: parent.width; elide: Text.ElideRight }
+                Text { text: Qt.formatDate(win.now, "d MMMM yyyy"); color: "#e1edf6"; font.pixelSize: (27) * win.textScale; width: parent.width; elide: Text.ElideRight }
+                Text { text: "VECKA " + Qt.formatDate(win.now, "ww"); color: "#a9c1d3"; font.pixelSize: (20) * win.textScale; font.bold: true }
             }
         }
 
@@ -148,23 +149,23 @@ ApplicationWindow {
             radius: 12; color: "#102b40"; border.color: "#244a63"; border.width: 1
             Column {
                 x: 14; anchors.verticalCenter: parent.verticalCenter; width: parent.width - 130; spacing: 2
-                Text { text: win.cityName; color: "white"; font.pixelSize: 34; font.bold: true }
-                Text { text: win.weatherText; color: "#dceaf4"; font.pixelSize: 23; width: parent.width; elide: Text.ElideRight }
+                Text { text: win.cityName; color: "white"; font.pixelSize: (34) * win.textScale; font.bold: true }
+                Text { text: win.weatherText; color: "#dceaf4"; font.pixelSize: (23) * win.textScale; width: parent.width; elide: Text.ElideRight }
             }
-            Text { anchors.right: parent.right; anchors.rightMargin: 16; anchors.verticalCenter: parent.verticalCenter; text: win.weatherTemp; color: "white"; font.pixelSize: 68; font.weight: Font.Light }
+            Text { anchors.right: parent.right; anchors.rightMargin: 16; anchors.verticalCenter: parent.verticalCenter; text: win.weatherTemp; color: "white"; font.pixelSize: (68) * win.textScale; font.weight: Font.Light }
         }
 
         Rectangle {
             id: calendarCard
             x: 0; y: weatherCard.y + weatherCard.height + dashboard.gap; width: dashboard.width; height: dashboard.calendarH
             radius: 12; color: "#102b40"; border.color: "#244a63"; border.width: 1
-            Text { x: 14; y: 12; text: "KALENDER"; color: "white"; font.pixelSize: 34; font.bold: true }
-            Text { anchors.right: parent.right; anchors.rightMargin: 14; y: 18; text: "KOMMANDE 8 DAGAR"; color: "#a9c1d3"; font.pixelSize: 16; font.bold: true }
+            Text { x: 14; y: 12; text: "KALENDER"; color: "white"; font.pixelSize: (34) * win.textScale; font.bold: true }
+            Text { anchors.right: parent.right; anchors.rightMargin: 14; y: 18; text: "KOMMANDE 8 DAGAR"; color: "#a9c1d3"; font.pixelSize: (16) * win.textScale; font.bold: true }
             Text {
                 anchors.left: parent.left; anchors.right: parent.right; anchors.leftMargin: 14; anchors.rightMargin: 14
                 y: 74; visible: calendarModel.itemCount === 0
                 text: "Inga kalenderhändelser visas. Kontrollera kalenderåtkomst i Ubuntu Touch."
-                color: "#dceaf4"; font.pixelSize: 23; wrapMode: Text.WordWrap
+                color: "#dceaf4"; font.pixelSize: (23) * win.textScale; wrapMode: Text.WordWrap
             }
             ListView {
                 id: eventList
@@ -177,10 +178,10 @@ ApplicationWindow {
                     property date start: evTime && evTime.startDateTime ? new Date(evTime.startDateTime) : new Date(0)
                     Row {
                         anchors.fill: parent; spacing: 9
-                        Text { width: 98; anchors.verticalCenter: parent.verticalCenter; text: Qt.formatDate(start, "ddd d/M"); color: "#9bcaff"; font.pixelSize: 21; font.bold: true; elide: Text.ElideRight }
-                        Text { width: 68; anchors.verticalCenter: parent.verticalCenter; text: Qt.formatTime(start, "HH:mm"); color: "white"; font.pixelSize: 24; font.bold: true }
+                        Text { width: 98; anchors.verticalCenter: parent.verticalCenter; text: Qt.formatDate(start, "ddd d/M"); color: "#9bcaff"; font.pixelSize: (21) * win.textScale; font.bold: true; elide: Text.ElideRight }
+                        Text { width: 68; anchors.verticalCenter: parent.verticalCenter; text: Qt.formatTime(start, "HH:mm"); color: "white"; font.pixelSize: (24) * win.textScale; font.bold: true }
                         Rectangle { width: 2; height: parent.height * 0.8; anchors.verticalCenter: parent.verticalCenter; color: "#6c94b0" }
-                        Text { width: parent.width - 190; anchors.verticalCenter: parent.verticalCenter; text: ev ? ev.displayLabel : ""; color: "white"; font.pixelSize: 25; font.bold: true; elide: Text.ElideRight }
+                        Text { width: parent.width - 190; anchors.verticalCenter: parent.verticalCenter; text: ev ? ev.displayLabel : ""; color: "white"; font.pixelSize: (25) * win.textScale; font.bold: true; elide: Text.ElideRight }
                     }
                 }
             }
@@ -190,13 +191,13 @@ ApplicationWindow {
             id: reminderCard
             x: 0; y: calendarCard.y + calendarCard.height + dashboard.gap; width: dashboard.width; height: dashboard.reminderH
             radius: 12; color: overdueRows.length > 0 ? "#382326" : "#102b40"; border.color: overdueRows.length > 0 ? "#a94b4b" : "#244a63"; border.width: 1
-            Text { x: 14; y: 12; width: parent.width - 80; text: "PASSERADE PÅMINNELSER"; color: overdueRows.length > 0 ? "#ffd0c8" : "white"; font.pixelSize: 31; font.bold: true; elide: Text.ElideRight }
-            Text { anchors.right: parent.right; anchors.rightMargin: 14; y: 10; text: overdueRows.length; color: "#ffd0c8"; font.pixelSize: 35; font.bold: true }
+            Text { x: 14; y: 12; width: parent.width - 80; text: "PASSERADE PÅMINNELSER"; color: overdueRows.length > 0 ? "#ffd0c8" : "white"; font.pixelSize: (31) * win.textScale; font.bold: true; elide: Text.ElideRight }
+            Text { anchors.right: parent.right; anchors.rightMargin: 14; y: 10; text: overdueRows.length; color: "#ffd0c8"; font.pixelSize: (35) * win.textScale; font.bold: true }
             Text {
                 x: 14; y: 64; width: parent.width - 28
                 visible: overdueRows.length === 0
                 text: "Inga okvitterade kalenderpåminnelser."
-                color: "#dceaf4"; font.pixelSize: 24; wrapMode: Text.WordWrap
+                color: "#dceaf4"; font.pixelSize: (24) * win.textScale; wrapMode: Text.WordWrap
             }
             Flickable {
                 id: alarmScroll
@@ -211,12 +212,12 @@ ApplicationWindow {
                             width: alarmColumn.width; height: 142; radius: 12
                             color: "#512c30"; border.color: "#ff665d"; border.width: 2
                             Rectangle { x: 0; y: 0; width: 8; height: parent.height; radius: 4; color: "#ff655b" }
-                            Text { x: 20; y: 10; width: parent.width - 36; text: modelData.title; color: "white"; font.pixelSize: 31; font.bold: true; elide: Text.ElideRight }
-                            Text { x: 20; y: 49; text: "Förfallen " + Qt.formatDateTime(modelData.due, "d MMM kl. HH:mm"); color: "#ffc8c1"; font.pixelSize: 21 }
+                            Text { x: 20; y: 10; width: parent.width - 36; text: modelData.title; color: "white"; font.pixelSize: (31) * win.textScale; font.bold: true; elide: Text.ElideRight }
+                            Text { x: 20; y: 49; text: "Förfallen " + Qt.formatDateTime(modelData.due, "d MMM kl. HH:mm"); color: "#ffc8c1"; font.pixelSize: (21 }) * win.textScale
                             Rectangle {
                                 x: 20; y: 82; width: parent.width - 40; height: 50; radius: 9
                                 color: "#f1a33a"; border.color: "#ffd18b"; border.width: 1
-                                Text { anchors.centerIn: parent; text: "KVITTERA LARM"; color: "#1a1b1c"; font.pixelSize: 23; font.bold: true }
+                                Text { anchors.centerIn: parent; text: "KVITTERA LARM"; color: "#1a1b1c"; font.pixelSize: (23) * win.textScale; font.bold: true }
                                 MouseArea { anchors.fill: parent; onClicked: win.acknowledge(modelData.key) }
                             }
                         }
@@ -229,7 +230,7 @@ ApplicationWindow {
             id: footer
             x: 0; y: reminderCard.y + reminderCard.height + 2; width: dashboard.width; height: 18
             text: "FAIRPHONE DASHBOARD  ·  VERSION 0.3.3"
-            color: "#8298a9"; font.pixelSize: 13; font.bold: true; horizontalAlignment: Text.AlignHCenter; verticalAlignment: Text.AlignVCenter
+            color: "#8298a9"; font.pixelSize: (13) * win.textScale; font.bold: true; horizontalAlignment: Text.AlignHCenter; verticalAlignment: Text.AlignVCenter
         }
     }
 }
