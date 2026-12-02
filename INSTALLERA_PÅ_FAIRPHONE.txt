@@ -1,0 +1,11 @@
+FAIRPHONE DASHBOARD 0.3.3 – FP5 / UBUNTU TOUCH 24.04-2.x
+
+Bygg lokalt på telefonen:
+
+  cd ~/FairphoneDashboard
+  click build --no-validate .
+
+Detta skapar ett .click-paket. Flaggan --no-validate hoppar över validering men beviljar INTE reserverade AppArmor-behörigheter.
+
+Kalenderåtkomst:
+`calendar` är en reserverad AppArmor-policygrupp. Den här versionen begär behörigheten i apparmor.json, men det betyder inte att den är godkänd. Manuell granskning via OpenStore krävs. Kalenderfunktionen måste testas efter ett eventuellt godkännande.
