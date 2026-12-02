@@ -1,7 +1,7 @@
 {
   "name": "se.fairphone.dashboard",
   "title": "Dagens översikt",
-  "version": "0.3.4",
+  "version": "0.3.5",
   "description": "Dashboard för Fairphone 5. Begär kalenderbehörighet för att visa händelser och påminnelser.",
   "framework": "ubuntu-touch-24.04-2.x-qml",
   "maintainer": "Fairphone Dashboard (lokal testversion)",
