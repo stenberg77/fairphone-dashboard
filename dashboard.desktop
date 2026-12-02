@@ -1,0 +1,8 @@
+[Desktop Entry]
+Name=Dagens översikt
+Exec=qmlscene qml/Main.qml
+Icon=assets/dashboard.svg
+Terminal=false
+Type=Application
+X-Ubuntu-Touch=true
+X-Ubuntu-Supported-Orientations=portrait
