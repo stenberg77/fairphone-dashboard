@@ -239,8 +239,8 @@ ApplicationWindow {
         Text {
             id: footer
             x: 0; y: reminderCard.y + reminderCard.height + 2; width: dashboard.width; height: 36
-            text: "FAIRPHONE DASHBOARD  ·  VERSION 0.3.3"
-            color: "#8298a9"; font.pixelSize: (13) * win.textScale; font.bold: true; horizontalAlignment: Text.AlignHCenter; verticalAlignment: Text.AlignVCenter
+            text: "FAIRPHONE DASHBOARD  ·  VERSION 0.3.5"
+            color: "#8298a9"; font.pixelSize: (10) * win.textScale; font.bold: true; horizontalAlignment: Text.AlignHCenter; verticalAlignment: Text.AlignVCenter
         }
         }
     }
