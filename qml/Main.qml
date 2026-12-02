@@ -223,7 +223,7 @@ ApplicationWindow {
                             color: "#512c30"; border.color: "#ff665d"; border.width: 2
                             Rectangle { x: 0; y: 0; width: 16; height: parent.height; radius: 4; color: "#ff655b" }
                             Text { x: 40; y: 20; width: parent.width - 72; text: modelData.title; color: "white"; font.pixelSize: (31) * win.textScale; font.bold: true; elide: Text.ElideRight }
-                            Text { x: 40; y: 98; text: "Förfallen " + Qt.formatDateTime(modelData.due, "d MMM kl. HH:mm"); color: "#ffc8c1"; font.pixelSize: 42
+                            Text { x: 40; y: 98; text: "Förfallen " + Qt.formatDateTime(modelData.due, "d MMM kl. HH:mm"); color: "#ffc8c1"; font.pixelSize: 42 }
                             Rectangle {
                                 x: 40; y: 164; width: parent.width - 80; height: 100; radius: 9
                                 color: "#f1a33a"; border.color: "#ffd18b"; border.width: 1
